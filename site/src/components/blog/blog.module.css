@@ -50,7 +50,7 @@
   }
 }
 
-/* Follow with RSS: a button that opens a small panel below it. */
+/* Follow with RSS: a button that opens a popup over the page. */
 
 .follow {
   justify-self: start;
@@ -58,28 +58,23 @@
   margin-top: 8px;
 }
 
-.follow summary {
+.followButton:global(.btn) {
   min-height: 46px;
   padding: 0.6em 1.25em;
   font-size: 1rem;
-  list-style: none;
 }
 
-.follow summary::-webkit-details-marker {
-  display: none;
-}
-
-.follow summary svg {
+.followButton svg {
   width: 19px;
   height: 19px;
   color: #e8620f;
 }
 
-.follow summary:hover svg {
+.followButton:hover svg {
   transform: none;
 }
 
-/* The header buttons sit side by side; an open panel pushes the page down. */
+/* The header buttons sit side by side. */
 .headTools {
   display: flex;
   flex-wrap: wrap;
@@ -100,7 +95,7 @@
     margin-top: 0;
   }
 
-  .headTools .follow summary,
+  .headTools .followButton:global(.btn),
   .headTools .notifyButton:global(.btn) {
     gap: 8px;
     min-height: 40px;
@@ -108,7 +103,7 @@
     font-size: 0.9375rem;
   }
 
-  .headTools .follow summary svg,
+  .headTools .followButton svg,
   .headTools .notifyButton svg {
     width: 17px;
     height: 17px;
@@ -136,20 +131,111 @@
   }
 }
 
-.follow[open] summary {
-  background: #fff;
+/* The popup: centred, over a dimmed page. It opens in 0.2 s and closes in 0.15 s (CLOSE_MS in FollowFeed.tsx). */
+.followDialog {
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.followDialog::backdrop {
+  background: rgb(24 18 54 / 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.followDialog[open] .followPanel {
+  animation: followIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.followDialog[open]::backdrop {
+  animation: followFade 200ms ease-out;
+}
+
+.followDialog.followClosing .followPanel {
+  animation: followOut 150ms ease-in forwards;
+}
+
+.followDialog.followClosing::backdrop {
+  animation: followFade 150ms ease-in reverse forwards;
+}
+
+@keyframes followIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+}
+
+@keyframes followOut {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes followFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .followDialog[open] .followPanel,
+  .followDialog[open]::backdrop {
+    animation: none;
+  }
 }
 
 .followPanel {
   display: grid;
   gap: 14px;
-  width: min(560px, 100%);
-  margin-top: 10px;
-  padding: clamp(16px, 2.6vw, 22px);
+  padding: clamp(18px, 3vw, 26px);
   border-radius: 24px;
   background: var(--card);
   box-shadow: var(--shadow);
   color: var(--ink-soft);
+}
+
+.followHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.followHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+.followHead h2 svg {
+  width: 20px;
+  height: 20px;
+  color: #e8620f;
+}
+
+.followClose {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lilac-50);
+  color: var(--indigo);
+  cursor: pointer;
+}
+
+.followClose:hover {
+  background: var(--lilac-100);
 }
 
 .followCopy {
@@ -180,6 +266,7 @@
 .followReaders a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 40px;
   padding: 6px 14px;
   border-radius: 999px;
@@ -189,6 +276,17 @@
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.followReaders svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* The RSS icon is drawn with lines, not filled like the readers' logos. */
+.followReaders a[href^="feed:"] svg {
+  color: #e8620f;
 }
 
 .followReaders a:hover {
