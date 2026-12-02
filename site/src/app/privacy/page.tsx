@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <div className={s.page}>
       <div className={`wrap ${s.inner}`}>
         <h1 className={`display ${s.title}`}>Privacy Policy</h1>
-        <p className={s.updated}>Last updated: 25 November 2026</p>
+        <p className={s.updated}>Last updated: 2 December 2026</p>
 
         <p>
           {SITE_NAME} is run by Vishwajeet Sharma. This page explains what data the site uses, in plain words. The short version:{" "}
@@ -56,6 +56,18 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Everywhere else</strong>, they&apos;re on from your first visit, and a small notice says so. Press Settings in the notice to turn them off.
+          </li>
+        </ul>
+        <p>Two Google Analytics settings are switched on, and both follow the same cookie choice:</p>
+        <ul>
+          <li>
+            <strong>Google signals.</strong> For visitors signed in to a Google account with personalised ads turned on, Google links visits across their
+            devices and gives us totals by age group, gender and interests. We see only those totals, never who you are. You can turn it off in{" "}
+            <a href="https://myadcenter.google.com/">My Ad Center</a>.
+          </li>
+          <li>
+            <strong>User-provided data.</strong> If you type an email address into a form, such as the newsletter sign-up, Google Analytics may send Google a
+            hashed (scrambled) copy to match visits more accurately. Google doesn&apos;t give it back to us, and your birth details are never sent.
           </li>
         </ul>
         <p>
